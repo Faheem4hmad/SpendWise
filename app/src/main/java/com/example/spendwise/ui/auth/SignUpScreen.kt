@@ -24,7 +24,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -40,7 +39,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -51,9 +49,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-private val TealDark = Color(0xFF0F766E)
-private val TealLight = Color(0xFF14B8A6)
-
 @Composable
 fun SignUpScreen(
     onLoginClick: () -> Unit,
@@ -61,6 +56,7 @@ fun SignUpScreen(
     viewModel: SignUpViewModel = viewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
+
     LaunchedEffect(state.isSignedUp) {
         if (state.isSignedUp) onSignUpSuccess()
     }
@@ -80,7 +76,6 @@ fun SignUpScreen(
         onLoginClick = onLoginClick
     )
 }
-
 
 @Composable
 fun SignUpContent(
@@ -102,10 +97,15 @@ fun SignUpContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(TealDark, TealLight)))
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.secondary
+                    )
+                )
+            )
             .imePadding()
     ) {
-
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -116,7 +116,7 @@ fun SignUpContent(
         ) {
             Surface(
                 shape = CircleShape,
-                color = Color.White.copy(alpha = 0.2f),
+                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.2f),
                 modifier = Modifier.size(72.dp)
             ) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
@@ -124,7 +124,7 @@ fun SignUpContent(
                         text = "₹",
                         fontSize = 32.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        color = MaterialTheme.colorScheme.onPrimary
                     )
                 }
             }
@@ -133,15 +133,14 @@ fun SignUpContent(
                 text = "SpendWise",
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White
+                color = MaterialTheme.colorScheme.onPrimary
             )
             Text(
                 text = "Track every rupee",
                 fontSize = 14.sp,
-                color = Color.White.copy(alpha = 0.8f)
+                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f)
             )
         }
-
 
         Surface(
             modifier = Modifier
@@ -154,8 +153,7 @@ fun SignUpContent(
                 modifier = Modifier
                     .verticalScroll(rememberScrollState())
                     .padding(24.dp)
-                    .navigationBarsPadding(),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                    .navigationBarsPadding(), verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 Column {
                     Text(
@@ -179,12 +177,10 @@ fun SignUpContent(
                     singleLine = true,
                     shape = RoundedCornerShape(16.dp),
                     keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Email,
-                        imeAction = ImeAction.Next
+                        keyboardType = KeyboardType.Email, imeAction = ImeAction.Next
                     ),
                     keyboardActions = KeyboardActions(
-                        onNext = { focusManager.moveFocus(FocusDirection.Down) }
-                    )
+                        onNext = { focusManager.moveFocus(FocusDirection.Down) })
                 )
 
                 PasswordField(
@@ -194,8 +190,7 @@ fun SignUpContent(
                     isPasswordVisible = isPasswordVisible,
                     onTogglePassword = onTogglePassword,
                     imeAction = ImeAction.Next,
-                    onImeAction = { focusManager.moveFocus(FocusDirection.Down) }
-                )
+                    onImeAction = { focusManager.moveFocus(FocusDirection.Down) })
 
                 PasswordField(
                     value = confirmPassword,
@@ -211,26 +206,25 @@ fun SignUpContent(
                     errorMessage = errorMessage
                 )
 
+                Spacer(modifier = Modifier.height(16.dp))
+
                 Button(
                     onClick = onSignUpClick,
                     enabled = !isLoading,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = TealDark)
+                    shape = RoundedCornerShape(16.dp)
                 ) {
                     if (isLoading) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(22.dp),
                             strokeWidth = 2.dp,
-                            color = Color.White
+                            color = MaterialTheme.colorScheme.onPrimary
                         )
                     } else {
                         Text(
-                            "Create account",
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.SemiBold
+                            "Create account", fontSize = 16.sp, fontWeight = FontWeight.SemiBold
                         )
                     }
                 }
@@ -245,14 +239,17 @@ fun SignUpContent(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     TextButton(onClick = onLoginClick) {
-                        Text("Login", fontWeight = FontWeight.Bold, color = TealDark)
+                        Text(
+                            "Login",
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
                     }
                 }
             }
         }
     }
 }
-
 
 @Composable
 private fun PasswordField(
@@ -284,15 +281,9 @@ private fun PasswordField(
             PasswordVisualTransformation()
         },
         keyboardOptions = KeyboardOptions(
-            keyboardType = KeyboardType.Password,
-            imeAction = imeAction
+            keyboardType = KeyboardType.Password, imeAction = imeAction
         ),
-        keyboardActions = KeyboardActions(
-            onNext = { onImeAction() },
-            onDone = { onImeAction() }
-        ),
+        keyboardActions = KeyboardActions(onNext = { onImeAction() }, onDone = { onImeAction() }),
         isError = errorMessage != null,
-        supportingText = errorMessage?.let { { Text(it) } }
-    )
+        supportingText = errorMessage?.let { { Text(it) } })
 }
-

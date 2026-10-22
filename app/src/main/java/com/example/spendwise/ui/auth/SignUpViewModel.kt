@@ -52,7 +52,6 @@ class SignUpViewModel(
             return
         }
 
-
         _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
         viewModelScope.launch {
