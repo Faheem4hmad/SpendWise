@@ -18,18 +18,20 @@
 <div align="center">
   <table>
     <tr>
+      <td align="center"><b>Login</b></td>
       <td align="center"><b>Home</b></td>
       <td align="center"><b>Add Expense</b></td>
       <td align="center"><b>Analytics</b></td>
       <td align="center"><b>Budget</b></td>
-      <td align="center"><b>Settings</b></td>
+      <td align="center"><b>Profile</b></td>
     </tr>
     <tr>
-      <td><img src="docs/screenshots/home.jpg" width="170" alt="Home" /></td>
-      <td><img src="docs/screenshots/add.jpg" width="170" alt="Add Expense" /></td>
-      <td><img src="docs/screenshots/analytics.jpg" width="170" alt="Analytics" /></td>
-      <td><img src="docs/screenshots/budget.jpg" width="170" alt="Budget" /></td>
-      <td><img src="docs/screenshots/settings.jpg" width="170" alt="Settings" /></td>
+      <td><img src="docs/screenshots/login.jpg" width="150" alt="Login" /></td>
+      <td><img src="docs/screenshots/home.jpg" width="150" alt="Home" /></td>
+      <td><img src="docs/screenshots/add.jpg" width="150" alt="Add Expense" /></td>
+      <td><img src="docs/screenshots/analytics.jpg" width="150" alt="Analytics" /></td>
+      <td><img src="docs/screenshots/budget.jpg" width="150" alt="Budget" /></td>
+      <td><img src="docs/screenshots/profile.jpg" width="150" alt="Profile" /></td>
     </tr>
   </table>
 </div>
